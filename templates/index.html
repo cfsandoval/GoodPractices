@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Buenas Prácticas en Políticas Públicas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Header -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <i class="fas fa-search me-2"></i>
+                    Buscador de Buenas Prácticas
+                </a>
+                <span class="navbar-text">
+                    Descubrimiento y análisis de políticas públicas exitosas
+                </span>
+            </div>
+        </nav>
+
+        <div class="container mt-4">
+            <!-- Search Form -->
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card shadow">
+                        <div class="card-header bg-light">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-filter me-2"></i>
+                                Configurar Búsqueda
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="searchForm">
+                                <!-- Query Input -->
+                                <div class="mb-3">
+                                    <label for="query" class="form-label">
+                                        <i class="fas fa-search me-1"></i>
+                                        Tema o palabras clave *
+                                    </label>
+                                    <input type="text" class="form-control" id="query" name="query" 
+                                           placeholder="Ej: participación ciudadana, desarrollo territorial, transparencia..."
+                                           required>
+                                    <div class="form-text">
+                                        Ingresa el tema principal de las buenas prácticas que deseas encontrar
+                                    </div>
+                                </div>
+
+                                <!-- Languages -->
+                                <div class="mb-3">
+                                    <label class="form-label">
+                                        <i class="fas fa-language me-1"></i>
+                                        Idiomas preferidos
+                                    </label>
+                                    <div class="form-check-inline">
+                                        <input class="form-check-input" type="checkbox" value="es" id="lang_es" checked>
+                                        <label class="form-check-label" for="lang_es">Español</label>
+                                    </div>
+                                    <div class="form-check-inline">
+                                        <input class="form-check-input" type="checkbox" value="pt" id="lang_pt" checked>
+                                        <label class="form-check-label" for="lang_pt">Português</label>
+                                    </div>
+                                    <div class="form-check-inline">
+                                        <input class="form-check-input" type="checkbox" value="en" id="lang_en" checked>
+                                        <label class="form-check-label" for="lang_en">English</label>
+                                    </div>
+                                </div>
+
+                                <!-- Max Results -->
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="maxResults" class="form-label">
+                                                <i class="fas fa-list-ol me-1"></i>
+                                                Máximo de resultados
+                                            </label>
+                                            <select class="form-select" id="maxResults" name="maxResults">
+                                                <option value="20">20 resultados</option>
+                                                <option value="50" selected>50 resultados</option>
+                                                <option value="100">100 resultados</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="timeWindow" class="form-label">
+                                                <i class="fas fa-calendar me-1"></i>
+                                                Período de tiempo
+                                            </label>
+                                            <select class="form-select" id="timeWindow" name="timeWindow">
+                                                <option value="">Cualquier fecha</option>
+                                                <option value="1year">Último año</option>
+                                                <option value="3years">Últimos 3 años</option>
+                                                <option value="5years">Últimos 5 años</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Advanced Options -->
+                                <div class="mb-3">
+                                    <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="collapse" 
+                                            data-bs-target="#advancedOptions" aria-expanded="false">
+                                        <i class="fas fa-cog me-1"></i>
+                                        Opciones avanzadas
+                                    </button>
+                                </div>
+
+                                <div class="collapse" id="advancedOptions">
+                                    <div class="card card-body bg-light">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="domainsWhitelist" class="form-label">
+                                                        Dominios incluidos (opcional)
+                                                    </label>
+                                                    <textarea class="form-control" id="domainsWhitelist" rows="3"
+                                                              placeholder="cepal.org&#10;iadb.org&#10;undp.org"></textarea>
+                                                    <div class="form-text">Un dominio por línea</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="domainsBlacklist" class="form-label">
+                                                        Dominios excluidos (opcional)
+                                                    </label>
+                                                    <textarea class="form-control" id="domainsBlacklist" rows="3"
+                                                              placeholder="example.com&#10;spam-site.org"></textarea>
+                                                    <div class="form-text">Un dominio por línea</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-lg" id="searchBtn">
+                                        <i class="fas fa-search me-2"></i>
+                                        Buscar Buenas Prácticas
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="row mt-4" style="display: none;">
+                <div class="col-12 text-center">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="spinner-border text-primary me-3" role="status">
+                                <span class="visually-hidden">Cargando...</span>
+                            </div>
+                            <strong>Buscando y analizando buenas prácticas...</strong>
+                            <div class="mt-2 text-muted">
+                                Este proceso puede tomar varios minutos
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="row mt-4" style="display: none;">
+                <!-- Statistics -->
+                <div class="col-12">
+                    <div class="card mb-4">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-chart-bar me-2"></i>
+                                Estadísticas de Búsqueda
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="searchStats" class="row text-center">
+                                <!-- Stats will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Warnings -->
+                <div id="warningsSection" class="col-12" style="display: none;">
+                    <div class="alert alert-warning">
+                        <h6><i class="fas fa-exclamation-triangle me-2"></i>Advertencias</h6>
+                        <ul id="warningsList" class="mb-0">
+                            <!-- Warnings will be populated by JavaScript -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Practice Cards -->
+                <div class="col-12">
+                    <div id="practiceCards">
+                        <!-- Cards will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
