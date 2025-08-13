@@ -47,12 +47,22 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Collect form data
         const formData = collectFormData();
-        logToTerminal(`$ search --query="${formData.query}" --max-results=${formData.max_results}`, 'command');
-        logToTerminal(`Procesando búsqueda en base de datos local...`, 'info');
+        logToTerminal(`$ search --query="${formData.query}" --max-results=${formData.max_results} --mode=${formData.search_mode}`, 'command');
+        
+        if (formData.search_mode === 'enhanced') {
+            logToTerminal(`Iniciando scraping avanzado con Puppeteer...`, 'info');
+            logToTerminal(`Fuentes: CEPAL, BID, CAF, OECD en tiempo real`, 'info');
+        } else {
+            logToTerminal(`Procesando búsqueda en base de datos local...`, 'info');
+        }
         
         try {
+            // Choose API endpoint based on search mode
+            const apiEndpoint = formData.search_mode === 'enhanced' ? '/api/enhanced-search' : '/api/search';
+            logToTerminal(`Usando endpoint: ${apiEndpoint}`, 'info');
+            
             // Perform the search
-            const response = await fetch('/api/search', {
+            const response = await fetch(apiEndpoint, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -92,6 +102,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const query = document.getElementById('query').value.trim();
         const maxResults = parseInt(document.getElementById('maxResults').value);
         const timeWindow = document.getElementById('timeWindow').value;
+        const searchMode = document.querySelector('input[name="searchMode"]:checked').value;
         
         // Collect selected languages
         const languages = [];
@@ -142,7 +153,8 @@ document.addEventListener('DOMContentLoaded', function() {
             max_results: maxResults,
             domains_whitelist: domainsWhitelist,
             domains_blacklist: domainsBlacklist,
-            time_window: timeWindowObj
+            time_window: timeWindowObj,
+            search_mode: searchMode
         };
     }
 
