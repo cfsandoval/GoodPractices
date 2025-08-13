@@ -1,0 +1,404 @@
+# Best Practices Database - Converted from TypeScript seed file
+# Contains pre-defined good practices from Latin America with structured data
+
+from datetime import datetime
+from typing import List, Dict, Any
+import re
+
+class BestPracticesDatabase:
+    def __init__(self):
+        self.practices = [
+            {
+                "title": "Sistema de Ventanilla Única Empresarial - Medellín",
+                "description": "Implementación de una ventanilla única para simplificar trámites empresariales, reduciendo de 45 a 3 días el tiempo de constitución de empresas mediante coordinación interinstitucional efectiva",
+                "country": "Colombia",
+                "institution": "Alcaldía de Medellín",
+                "year": 2018,
+                "source_url": "https://politicaspublicas.uc.cl/web/content/uploads/2020/03/LIBRO_innovaciones-municpales_OK_Version-DIGITAL-2.pdf",
+                "source_type": "academic",
+                "target_criteria": ["Coordinación institucional", "Simplificación de procesos", "Eficiencia administrativa", "Innovación gubernamental"],
+                "results": "Reducción del 93% en tiempos de trámites (de 45 a 3 días), incremento del 40% en creación de nuevas empresas, mejora del 85% en satisfacción empresarial",
+                "key_lessons": [
+                    "La coordinación entre múltiples instituciones requiere protocolos claros y sistemas integrados",
+                    "Los incentivos alineados entre entidades son fundamentales para el éxito",
+                    "La digitalización debe acompañarse de capacitación del personal y rediseño de procesos"
+                ],
+                "tags": ["ventanilla única", "coordinación", "simplificación", "empresas"]
+            },
+            {
+                "title": "Presupuesto Participativo Digital - Porto Alegre",
+                "description": "Sistema de presupuesto participativo que permite a los ciudadanos proponer y votar proyectos de inversión municipal utilizando plataformas digitales y asambleas territoriales",
+                "country": "Brasil",
+                "institution": "Prefeitura de Porto Alegre",
+                "year": 2019,
+                "source_url": "https://publications.iadb.org/es/publications/spanish/viewer/Libro-de-buenas-pr%C3%A1cticas-de-gesti%C3%B3n-para-resultados-en-el-desarrollo-en-Latinoam%C3%A9rica-y-el-Caribe.pdf",
+                "source_type": "pdf",
+                "target_criteria": ["Participación ciudadana", "Presupuesto participativo", "Transparencia", "Gestión financiera"],
+                "results": "Participación de 50,000 ciudadanos anuales, ejecución del 95% de proyectos aprobados, mejora del 60% en confianza institucional",
+                "key_lessons": [
+                    "La combinación de canales digitales y presenciales amplía la participación",
+                    "Los mecanismos de seguimiento y rendición de cuentas son esenciales",
+                    "La capacitación ciudadana en temas presupuestarios fortalece la calidad de las propuestas"
+                ],
+                "tags": ["presupuesto participativo", "participación", "transparencia", "Brasil"]
+            },
+            {
+                "title": "Plataforma de Gobierno Abierto - Quito",
+                "description": "Implementación de una plataforma digital integral que permite el acceso a información pública, participación ciudadana en políticas y seguimiento de compromisos gubernamentales en tiempo real",
+                "country": "Ecuador",
+                "institution": "Municipio de Quito",
+                "year": 2020,
+                "source_url": "https://revistas.flacsoandes.edu.ec/mundosplurales/article/view/6419/4992",
+                "source_type": "academic",
+                "target_criteria": ["Transparencia", "Acceso a información", "Participación ciudadana", "Gobierno abierto"],
+                "results": "150,000 usuarios activos, 80% de reducción en solicitudes de información presenciales, incremento del 200% en propuestas ciudadanas",
+                "key_lessons": [
+                    "La interoperabilidad entre sistemas gubernamentales facilita el acceso a información",
+                    "Los formatos de datos abiertos permiten el uso creativo por parte de la sociedad civil",
+                    "La retroalimentación ciudadana mejora continuamente los servicios digitales"
+                ],
+                "tags": ["gobierno abierto", "transparencia", "datos abiertos", "Ecuador"]
+            },
+            {
+                "title": "Metodología de Diagnóstico Basado en Evidencia - Chile",
+                "description": "Desarrollo de una metodología sistemática para el diagnóstico de políticas públicas utilizando análisis de datos, evaluaciones de impacto y consultas ciudadanas estructuradas",
+                "country": "Chile",
+                "institution": "Ministerio de Desarrollo Social y Familia",
+                "year": 2021,
+                "source_url": "https://revistasonline.inap.es/index.php/GAPP/issue/view/754/130",
+                "source_type": "web",
+                "target_criteria": ["Diagnóstico basado en evidencia", "Análisis de políticas", "Evaluación", "Metodologías"],
+                "results": "Aplicación en 45 políticas nacionales, mejora del 40% en precisión de diagnósticos, reducción del 25% en costos de implementación",
+                "key_lessons": [
+                    "Los datos cuantitativos deben complementarse con análisis cualitativos",
+                    "La participación de múltiples actores enriquece el diagnóstico",
+                    "Los sistemas de información integrados facilitan el análisis longitudinal"
+                ],
+                "tags": ["diagnóstico", "evidencia", "análisis", "metodología"]
+            },
+            {
+                "title": "Sistema de Monitoreo en Tiempo Real - Perú",
+                "description": "Implementación de un sistema digital para monitoreo continuo de indicadores de gestión pública con alertas automáticas y reportes ejecutivos en tiempo real",
+                "country": "Perú",
+                "institution": "Presidencia del Consejo de Ministros",
+                "year": 2020,
+                "source_url": "https://www.up.edu.pe/egp/Documentos/Caso-N1.pdf",
+                "source_type": "case_study",
+                "target_criteria": ["Monitoreo y evaluación", "Sistemas de información", "Gestión por resultados", "Tecnología"],
+                "results": "Reducción del 50% en tiempo de generación de reportes, mejora del 70% en toma de decisiones oportunas, incremento del 35% en cumplimiento de metas",
+                "key_lessons": [
+                    "Los indicadores deben ser específicos, medibles y actualizables automáticamente",
+                    "Las alertas tempranas permiten correcciones oportunas en la gestión",
+                    "La capacitación en uso de herramientas es fundamental para la adopción"
+                ],
+                "tags": ["monitoreo", "tiempo real", "indicadores", "Perú"]
+            },
+            {
+                "title": "Red de Diálogo Político Multinivel - México",
+                "description": "Creación de espacios institucionalizados de diálogo entre gobierno federal, estatal y municipal para coordinación de políticas y resolución de conflictos intergubernamentales",
+                "country": "México",
+                "institution": "Secretaría de Gobernación",
+                "year": 2019,
+                "source_url": "https://www.up.edu.pe/egp/Documentos/Caso-N2.pdf",
+                "source_type": "case_study",
+                "target_criteria": ["Diálogo político", "Coordinación intergubernamental", "Mecanismos de consenso", "Articulación institucional"],
+                "results": "Resolución del 80% de conflictos intergubernamentales, incremento del 45% en proyectos coordinados entre niveles, mejora del 60% en eficiencia de políticas",
+                "key_lessons": [
+                    "Los espacios de diálogo deben estar formalmente institucionalizados",
+                    "Los mecanismos de seguimiento de acuerdos son esenciales para la credibilidad",
+                    "La rotación de la presidencia de la red fortalece la legitimidad"
+                ],
+                "tags": ["diálogo político", "coordinación", "intergubernamental", "México"]
+            },
+            {
+                "title": "Fortalecimiento de Capacidades Institucionales - Guatemala",
+                "description": "Programa integral de desarrollo de capacidades técnicas y administrativas en municipalidades rurales, incluyendo capacitación, asistencia técnica y sistemas de gestión",
+                "country": "Guatemala",
+                "institution": "Secretaría de Planificación y Programación de la Presidencia",
+                "year": 2020,
+                "source_url": "https://ojs.icap.ac.cr/index.php/RCAP/issue/view/15/17",
+                "source_type": "web",
+                "target_criteria": ["Fortalecimiento institucional", "Capacitación", "Desarrollo de capacidades", "Gestión municipal"],
+                "results": "Capacitación de 1,500 funcionarios municipales, mejora del 55% en calidad de proyectos, incremento del 40% en ejecución presupuestaria",
+                "key_lessons": [
+                    "Los programas de capacitación deben adaptarse al contexto local",
+                    "El acompañamiento técnico continuo es más efectivo que talleres aislados",
+                    "Los sistemas de certificación motivan la participación y mejoran la calidad"
+                ],
+                "tags": ["capacitación", "fortalecimiento", "municipios", "Guatemala"]
+            },
+            {
+                "title": "Construcción de Visión Estratégica Participativa - Costa Rica",
+                "description": "Metodología para construir visiones estratégicas de largo plazo mediante procesos participativos que integran actores públicos, privados y sociedad civil",
+                "country": "Costa Rica",
+                "institution": "Ministerio de Planificación Nacional y Política Económica",
+                "year": 2021,
+                "source_url": "https://ojs.icap.ac.cr/index.php/RCAP/issue/view/15/17",
+                "source_type": "web",
+                "target_criteria": ["Visión estratégica", "Planificación participativa", "Construcción de consensos", "Largo plazo"],
+                "results": "Participación de 500 actores clave, consenso del 85% en visión país 2050, incorporación en 12 planes sectoriales",
+                "key_lessons": [
+                    "Los procesos participativos requieren metodologías estructuradas y facilitación experta",
+                    "La representatividad de actores es fundamental para la legitimidad",
+                    "Los mecanismos de seguimiento aseguran la implementación de los acuerdos"
+                ],
+                "tags": ["visión estratégica", "participación", "consensos", "Costa Rica"]
+            },
+            {
+                "title": "Sistema de Articulación Intersectorial - Colombia",
+                "description": "Creación de un sistema formal de coordinación entre sectores para políticas transversales, con protocolos, instancias y herramientas de seguimiento conjunto",
+                "country": "Colombia",
+                "institution": "Departamento Nacional de Planeación",
+                "year": 2020,
+                "source_url": "https://politicaspublicas.uc.cl/web/content/uploads/2020/03/LIBRO_innovaciones-municpales_OK_Version-DIGITAL-2.pdf",
+                "source_type": "academic",
+                "target_criteria": ["Articulación intersectorial", "Coordinación institucional", "Políticas transversales", "Trabajo conjunto"],
+                "results": "Coordinación de 25 políticas transversales, reducción del 40% en duplicidad de programas, mejora del 50% en eficiencia de recursos",
+                "key_lessons": [
+                    "Los protocolos de coordinación deben ser claros y vinculantes",
+                    "Los sistemas de información compartidos facilitan el trabajo conjunto",
+                    "Los incentivos institucionales deben alinearse con los objetivos de coordinación"
+                ],
+                "tags": ["articulación", "intersectorial", "coordinación", "Colombia"]
+            },
+            {
+                "title": "Estructuras Organizacionales Adaptativas - Uruguay",
+                "description": "Rediseño de estructuras organizacionales públicas con enfoques adaptativos que permiten flexibilidad ante cambios de contexto y nuevos desafíos",
+                "country": "Uruguay",
+                "institution": "Oficina Nacional del Servicio Civil",
+                "year": 2021,
+                "source_url": "https://publications.iadb.org/es/publications/spanish/viewer/Libro-de-buenas-pr%C3%A1cticas-de-gesti%C3%B3n-para-resultados-en-el-desarrollo-en-Latinoam%C3%A9rica-y-el-Caribe.pdf",
+                "source_type": "pdf",
+                "target_criteria": ["Estructura organizacional", "Adaptabilidad", "Flexibilidad institucional", "Reforma administrativa"],
+                "results": "Reestructuración de 15 instituciones públicas, mejora del 30% en capacidad de respuesta, reducción del 25% en tiempos de decisión",
+                "key_lessons": [
+                    "Las estructuras rígidas limitan la capacidad de adaptación institucional",
+                    "Los equipos multidisciplinarios mejoran la resolución de problemas complejos",
+                    "Los mecanismos de retroalimentación continua permiten ajustes oportunos"
+                ],
+                "tags": ["estructura organizacional", "adaptabilidad", "flexibilidad", "Uruguay"]
+            },
+            # CASOS ESPECÍFICOS DOCUMENTADOS DE PERÚ
+            {
+                "title": "MineduLAB - Laboratorio de Innovación Educativa",
+                "description": "Primer laboratorio de innovación costo-efectiva de la política educativa en Perú, que diseña, implementa y evalúa innovaciones para mejorar el aprendizaje estudiantil",
+                "country": "Perú",
+                "institution": "Ministerio de Educación - Oficina de Seguimiento y Evaluación Estratégica",
+                "year": 2014,
+                "source_url": "http://www.minedu.gob.pe/minedulab",
+                "source_type": "institutional",
+                "target_criteria": ["Innovación pública", "Evaluación de impacto", "Metodologías basadas en evidencia", "Laboratorios de gobierno"],
+                "results": "14 innovaciones diseñadas, implementadas y evaluadas. Premio Buenas Prácticas en Gestión Pública 2018. Programas como 'Expande tu mente' (Growth Mindset) y 'Decidiendo por un futuro mejor' para reducir deserción escolar",
+                "key_lessons": [
+                    "Los laboratorios de innovación requieren metodologías rigurosas de evaluación",
+                    "Las alianzas con centros de investigación fortalecen la evidencia",
+                    "Los programas de bajo costo pueden tener alto impacto si están bien diseñados"
+                ],
+                "tags": ["laboratorio de innovación", "educación", "evaluación de impacto", "MineduLAB"]
+            },
+            {
+                "title": "TUKUY RIKUY - Sistema de Alerta Temprana Energética",
+                "description": "Sistema de alerta temprana para reportar deficiencias en servicios energéticos mediante SMS gratuitos, especialmente en zonas rurales",
+                "country": "Perú",
+                "institution": "OSINERGMIN - Organismo Supervisor de la Inversión en Energía y Minería",
+                "year": 2015,
+                "source_url": "https://atenciontukuy.osinergmin.gob.pe/",
+                "source_type": "institutional",
+                "target_criteria": ["Sistemas de alerta", "Inclusión digital", "Supervisión ciudadana", "Tecnologías accesibles"],
+                "results": "90.5% de reducción en plazos de atención de interrupciones eléctricas en zonas rurales. 1.5 millones de beneficiarios en 533 localidades. Ahorro de S/48.49 anuales por poblador rural. Premio Especial Innovación Pública 2018",
+                "key_lessons": [
+                    "Los SMS son tecnología accesible para poblaciones rurales sin smartphones",
+                    "Las alianzas con actores locales (gestores de tambos, docentes) amplían la cobertura",
+                    "Los sistemas de alerta deben incluir seguimiento hasta el cierre del caso"
+                ],
+                "tags": ["alerta temprana", "SMS", "energía", "zonas rurales", "TUKUY RIKUY"]
+            },
+            {
+                "title": "Siembra y Cosecha de Agua - FONCODES",
+                "description": "Programa que combate la pobreza extrema rural mediante tecnologías ancestrales de gestión hídrica adaptadas al cambio climático",
+                "country": "Perú",
+                "institution": "FONCODES - Fondo de Cooperación para el Desarrollo Social",
+                "year": 2012,
+                "source_url": "https://www.gob.pe/foncodes",
+                "source_type": "institutional",
+                "target_criteria": ["Adaptación climática", "Tecnologías ancestrales", "Seguridad hídrica", "Desarrollo rural"],
+                "results": "197 familias beneficiadas inicialmente, 411,700 m³ de agua almacenada, 400,000 m² irrigados. Evaluación GRADE: 35% aumento en ingresos por servicios, ratio costo-beneficio de 2.8. S/743 millones invertidos desde 2012",
+                "key_lessons": [
+                    "Las tecnologías ancestrales pueden ser altamente efectivas para adaptación climática",
+                    "La metodología 'campesino a campesino' facilita la transferencia de conocimientos",
+                    "Los programas integrales (agua + producción + capacitación) maximizan el impacto"
+                ],
+                "tags": ["siembra y cosecha de agua", "tecnologías ancestrales", "cambio climático", "qochas"]
+            },
+            {
+                "title": "Registro Civil Bilingüe - RENIEC",
+                "description": "Primer sistema de registro civil bilingüe de América Latina que atiende en 12 lenguas originarias, eliminando barreras culturales e idiomáticas",
+                "country": "Perú",
+                "institution": "RENIEC - Registro Nacional de Identificación y Estado Civil",
+                "year": 2014,
+                "source_url": "https://www.reniec.gob.pe/portal/html/registro-civil-bilingue/",
+                "source_type": "institutional",
+                "target_criteria": ["Inclusión cultural", "Derechos lingüísticos", "Interculturalidad", "Modernización de servicios"],
+                "results": "780 oficinas implementadas a nivel nacional. 12 lenguas indígenas disponibles incluyendo Quechua, Aimara, Awajún, Shipibo, entre otras. Más de 5 millones de peruanos potencialmente beneficiados",
+                "key_lessons": [
+                    "Los servicios bilingües requieren validación cultural con las comunidades usuarias",
+                    "La capacitación especializada del personal es fundamental para la calidad del servicio",
+                    "Los sistemas híbridos (digital/manual) permiten cobertura en zonas sin conectividad"
+                ],
+                "tags": ["registro civil bilingüe", "lenguas originarias", "interculturalidad", "RENIEC"]
+            },
+            {
+                "title": "Saberes Productivos - Pensión 65",
+                "description": "Innovación social que revalora a adultos mayores a través de sus saberes ancestrales, promoviendo transferencia intergeneracional de conocimientos",
+                "country": "Perú",
+                "institution": "Programa Nacional de Asistencia Solidaria Pensión 65 - MIDIS",
+                "year": 2013,
+                "source_url": "https://www.pension65.gob.pe/",
+                "source_type": "institutional",
+                "target_criteria": ["Innovación social", "Inclusión del adulto mayor", "Saberes ancestrales", "Articulación intergubernamental"],
+                "results": "95.5% de participantes declaró sentirse muy feliz o feliz. 9 de cada 10 consideró que mejoró su estado de ánimo. Museo de Saberes Ancestrales 'Apu Tinka' inaugurado en 2018. Modelo replicado en Colombia",
+                "key_lessons": [
+                    "La articulación con gobiernos locales desde el inicio es clave para la sostenibilidad",
+                    "Los adultos mayores poseen conocimientos valiosos que pueden beneficiar a toda la comunidad",
+                    "Los programas de transferencia intergeneracional fortalecen la identidad cultural"
+                ],
+                "tags": ["saberes productivos", "adulto mayor", "transferencia intergeneracional", "Pensión 65"]
+            },
+            {
+                "title": "Sistema MasiGas - Masificación del Gas Natural",
+                "description": "Plataforma tecnológica integral para facilitar el acceso ciudadano al gas natural con información permanente y procedimientos seguros",
+                "country": "Perú",
+                "institution": "OSINERGMIN - Organismo Supervisor de la Inversión en Energía y Minería",
+                "year": 2016,
+                "source_url": "http://www.osinergmin.gob.pe/empresas/gas_natural/sistema-masigas",
+                "source_type": "institutional",
+                "target_criteria": ["Plataformas digitales", "Transparencia regulatoria", "Acceso a servicios", "Competencia de mercado"],
+                "results": "102% de incremento de empresas instaladoras (2016-2018). 15% de reducción en precio de instalación interna. Reconocido como Buena Práctica en Gestión Pública 2018",
+                "key_lessons": [
+                    "Las plataformas digitales pueden promover competencia y reducir precios",
+                    "La información transparente empodera a los ciudadanos para tomar mejores decisiones",
+                    "Los registros de proveedores certificados mejoran la calidad y seguridad del servicio"
+                ],
+                "tags": ["MasiGas", "gas natural", "plataformas digitales", "competencia"]
+            },
+            {
+                "title": "Convenio Marco de Contrataciones - Perú Compras",
+                "description": "Sistema de catálogos electrónicos que moderniza las contrataciones del Estado mediante acuerdos marco con proveedores preseleccionados",
+                "country": "Perú",
+                "institution": "PERÚ COMPRAS - Central de Compras Públicas",
+                "year": 2010,
+                "source_url": "https://www.gob.pe/perucompras",
+                "source_type": "institutional",
+                "target_criteria": ["Modernización del Estado", "Eficiencia en compras", "Transparencia", "Digitalización"],
+                "results": "41 catálogos electrónicos correspondientes a 25 acuerdos marco vigentes. Formalización contractual en 1 día con 3 pasos. Reducción significativa en costos de procedimientos",
+                "key_lessons": [
+                    "Los catálogos electrónicos simplifican radicalmente los procesos de compra",
+                    "Los acuerdos marco previos facilitan la contratación ágil y transparente",
+                    "La competencia entre proveedores en plataformas digitales reduce precios"
+                ],
+                "tags": ["convenio marco", "contrataciones públicas", "catálogos electrónicos", "Perú Compras"]
+            },
+            {
+                "title": "Sistema Único de Beneficiarios (SIUBEN) - República Dominicana",
+                "description": "Sistema que identifica y categoriza personas en situación de vulnerabilidad para asegurar acceso a programas sociales y subsidios monetarios",
+                "country": "República Dominicana",
+                "institution": "Sistema Único de Beneficiarios",
+                "year": 2004,
+                "source_url": "https://siuben.gob.do/",
+                "source_type": "institutional",
+                "target_criteria": ["Focalización de beneficiarios", "Sistemas de información social", "Transparencia", "Articulación de programas"],
+                "results": "Identificación sistemática de hogares vulnerables, mejora en focalización de programas sociales, reducción de duplicidad de beneficiarios, portal de transparencia activo",
+                "key_lessons": [
+                    "Los registros únicos evitan duplicidades y mejoran la focalización",
+                    "La transparencia en los registros de beneficiarios genera confianza ciudadana",
+                    "Los sistemas de categorización permiten graduar las intervenciones según vulnerabilidad"
+                ],
+                "tags": ["SIUBEN", "focalización", "beneficiarios", "República Dominicana"]
+            }
+        ]
+
+    def search_practices(self, query: str, countries: List[str] = None, years: List[int] = None, 
+                        max_results: int = 50, time_window: Dict[str, str] = None) -> List[Dict[str, Any]]:
+        """
+        Search practices based on query terms and filters
+        """
+        query_lower = query.lower()
+        results = []
+        
+        for practice in self.practices:
+            # Calculate relevance score
+            score = 0
+            
+            # Search in title (highest weight)
+            if any(term in practice["title"].lower() for term in query_lower.split()):
+                score += 3
+                
+            # Search in description
+            if any(term in practice["description"].lower() for term in query_lower.split()):
+                score += 2
+                
+            # Search in target criteria
+            for criteria in practice["target_criteria"]:
+                if any(term in criteria.lower() for term in query_lower.split()):
+                    score += 2
+                    
+            # Search in tags
+            for tag in practice["tags"]:
+                if any(term in tag.lower() for term in query_lower.split()):
+                    score += 1.5
+                    
+            # Search in results and key lessons
+            if any(term in practice["results"].lower() for term in query_lower.split()):
+                score += 1
+                
+            for lesson in practice["key_lessons"]:
+                if any(term in lesson.lower() for term in query_lower.split()):
+                    score += 1
+            
+            # Apply filters
+            if countries and practice["country"] not in countries:
+                continue
+                
+            if years and practice["year"] not in years:
+                continue
+                
+            if time_window:
+                from_year = int(time_window.get("from", "2000")[:4])
+                to_year = int(time_window.get("to", "2030")[:4])
+                if not (from_year <= practice["year"] <= to_year):
+                    continue
+            
+            # Only include if there's some relevance
+            if score > 0:
+                practice_copy = practice.copy()
+                practice_copy["relevance_score"] = score
+                results.append(practice_copy)
+        
+        # Sort by relevance score
+        results.sort(key=lambda x: x["relevance_score"], reverse=True)
+        
+        return results[:max_results]
+
+    def get_all_countries(self) -> List[str]:
+        """Get list of all countries in the database"""
+        return list(set(practice["country"] for practice in self.practices))
+        
+    def get_all_tags(self) -> List[str]:
+        """Get list of all tags in the database"""
+        all_tags = []
+        for practice in self.practices:
+            all_tags.extend(practice["tags"])
+        return list(set(all_tags))
+        
+    def get_statistics(self) -> Dict[str, Any]:
+        """Get database statistics"""
+        countries = self.get_all_countries()
+        years = [practice["year"] for practice in self.practices]
+        
+        return {
+            "total_practices": len(self.practices),
+            "countries_count": len(countries),
+            "countries": countries,
+            "year_range": f"{min(years)}-{max(years)}",
+            "source_types": list(set(practice["source_type"] for practice in self.practices))
+        }
