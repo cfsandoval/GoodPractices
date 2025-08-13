@@ -2,9 +2,9 @@ from flask import Flask, render_template, request, jsonify
 import json
 import logging
 from datetime import datetime
-from scraper import PracticeScraper
+from local_search_service import LocalSearchService
 from schema_validator import validate_practice_card
-from data_processor import DataProcessor
+from local_data_processor import LocalDataProcessor
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -43,18 +43,18 @@ def search_practices():
         
         logger.info(f"Processing search request: {query}")
         
-        # Initialize scraper and processor
-        scraper = PracticeScraper(
+        # Initialize local search service and processor
+        search_service = LocalSearchService(
             domains_whitelist=domains_whitelist,
             domains_blacklist=domains_blacklist,
             languages=languages
         )
         
-        processor = DataProcessor()
+        processor = LocalDataProcessor()
         
-        # Perform search and scraping
+        # Perform search in local database
         start_time = datetime.now()
-        raw_results = scraper.search_practices(query, max_results, time_window)
+        raw_results = search_service.search_practices(query, max_results, time_window)
         
         # Process and normalize results
         processed_cards = []
@@ -93,12 +93,12 @@ def search_practices():
             "after_deduplication": len(deduplicated_cards),
             "final_count": len(final_cards),
             "processing_time_seconds": (end_time - start_time).total_seconds(),
-            "domains_searched": len(scraper.domains_searched),
+            "domains_searched": 1,  # Using local database
             "errors_encountered": len(warnings)
         }
         
-        # Add scraper warnings
-        warnings.extend(scraper.get_warnings())
+        # Add search service warnings
+        warnings.extend(search_service.get_warnings())
         
         # Return results
         response = {
@@ -123,6 +123,17 @@ def search_practices():
 def health_check():
     """Health check endpoint"""
     return jsonify({"status": "healthy", "timestamp": datetime.now().isoformat()})
+
+@app.route('/api/database-stats', methods=['GET'])
+def database_stats():
+    """Get statistics about the local best practices database"""
+    try:
+        search_service = LocalSearchService()
+        stats = search_service.get_database_statistics()
+        return jsonify(stats)
+    except Exception as e:
+        logger.error(f"Database stats error: {e}")
+        return jsonify({"error": str(e)}), 500
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
