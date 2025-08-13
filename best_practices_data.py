@@ -317,12 +317,27 @@ class BestPracticesDatabase:
             }
         ]
 
+    def normalize_text(self, text: str) -> str:
+        """Normalize text for better search matching (remove accents, lowercase)"""
+        import unicodedata
+        normalized = unicodedata.normalize('NFD', text)
+        without_accents = ''.join(c for c in normalized if unicodedata.category(c) != 'Mn')
+        return without_accents.lower()
+
     def search_practices(self, query: str, countries: List[str] = None, years: List[int] = None, 
                         max_results: int = 50, time_window: Dict[str, str] = None) -> List[Dict[str, Any]]:
         """
         Search practices based on query terms and filters
         """
-        query_lower = query.lower()
+        if countries is None:
+            countries = []
+        if years is None:
+            years = []
+        if time_window is None:
+            time_window = {}
+            
+        query_normalized = self.normalize_text(query)
+        query_terms = query_normalized.split()
         results = []
         
         for practice in self.practices:
@@ -330,36 +345,42 @@ class BestPracticesDatabase:
             score = 0
             
             # Search in title (highest weight)
-            if any(term in practice["title"].lower() for term in query_lower.split()):
+            title_normalized = self.normalize_text(practice["title"])
+            if any(term in title_normalized for term in query_terms):
                 score += 3
                 
             # Search in description
-            if any(term in practice["description"].lower() for term in query_lower.split()):
+            desc_normalized = self.normalize_text(practice["description"])
+            if any(term in desc_normalized for term in query_terms):
                 score += 2
                 
             # Search in target criteria
             for criteria in practice["target_criteria"]:
-                if any(term in criteria.lower() for term in query_lower.split()):
+                criteria_normalized = self.normalize_text(criteria)
+                if any(term in criteria_normalized for term in query_terms):
                     score += 2
                     
             # Search in tags
             for tag in practice["tags"]:
-                if any(term in tag.lower() for term in query_lower.split()):
+                tag_normalized = self.normalize_text(tag)
+                if any(term in tag_normalized for term in query_terms):
                     score += 1.5
                     
             # Search in results and key lessons
-            if any(term in practice["results"].lower() for term in query_lower.split()):
+            results_normalized = self.normalize_text(practice["results"])
+            if any(term in results_normalized for term in query_terms):
                 score += 1
                 
             for lesson in practice["key_lessons"]:
-                if any(term in lesson.lower() for term in query_lower.split()):
+                lesson_normalized = self.normalize_text(lesson)
+                if any(term in lesson_normalized for term in query_terms):
                     score += 1
             
             # Apply filters
-            if countries and practice["country"] not in countries:
+            if len(countries) > 0 and practice["country"] not in countries:
                 continue
                 
-            if years and practice["year"] not in years:
+            if len(years) > 0 and practice["year"] not in years:
                 continue
                 
             if time_window:

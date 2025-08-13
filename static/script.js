@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const searchForm = document.getElementById('searchForm');
     const loadingIndicator = document.getElementById('loadingIndicator');
     const resultsSection = document.getElementById('resultsSection');
+    const terminalSection = document.getElementById('terminalSection');
+    const terminalContent = document.getElementById('terminalContent');
     const searchBtn = document.getElementById('searchBtn');
 
     // Form submission handler
@@ -12,12 +14,41 @@ document.addEventListener('DOMContentLoaded', function() {
         performSearch();
     });
 
+    // Terminal logging functions
+    function logToTerminal(message, type = 'info') {
+        const colors = {
+            'info': 'text-info',
+            'success': 'text-success', 
+            'warning': 'text-warning',
+            'error': 'text-danger',
+            'command': 'text-light'
+        };
+        
+        const timestamp = new Date().toLocaleTimeString();
+        const div = document.createElement('div');
+        div.className = colors[type] || 'text-light';
+        div.innerHTML = `[${timestamp}] ${message}`;
+        terminalContent.appendChild(div);
+        
+        // Auto-scroll to bottom
+        terminalContent.scrollTop = terminalContent.scrollHeight;
+    }
+
     async function performSearch() {
-        // Show loading indicator
+        // Show terminal and loading
+        terminalSection.style.display = 'block';
         showLoading();
+        
+        // Clear previous terminal content
+        terminalContent.innerHTML = `
+            <div class="text-success">$ sistema de búsqueda inicializado</div>
+            <div class="text-info">Base de datos: 19 buenas prácticas latinoamericanas cargadas</div>
+        `;
         
         // Collect form data
         const formData = collectFormData();
+        logToTerminal(`$ search --query="${formData.query}" --max-results=${formData.max_results}`, 'command');
+        logToTerminal(`Procesando búsqueda en base de datos local...`, 'info');
         
         try {
             // Perform the search
@@ -35,11 +66,22 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const data = await response.json();
             
+            // Log search results to terminal
+            logToTerminal(`Búsqueda completada: ${data.cards ? data.cards.length : 0} resultados encontrados`, 'success');
+            logToTerminal(`Tiempo de procesamiento: ${data.stats?.processing_time_seconds || 0} segundos`, 'info');
+            
+            if (data.warnings && data.warnings.length > 0) {
+                data.warnings.forEach(warning => {
+                    logToTerminal(`Warning: ${warning}`, 'warning');
+                });
+            }
+            
             // Display results
             displayResults(data);
             
         } catch (error) {
             console.error('Search error:', error);
+            logToTerminal(`Error: ${error.message}`, 'error');
             showError('Error al realizar la búsqueda: ' + error.message);
         } finally {
             hideLoading();
