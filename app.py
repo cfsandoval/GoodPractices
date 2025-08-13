@@ -5,6 +5,7 @@ from datetime import datetime
 from local_search_service import LocalSearchService
 from schema_validator import validate_practice_card
 from local_data_processor import LocalDataProcessor
+from enhanced_scraper_bridge import EnhancedScrapingBridge
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -133,6 +134,111 @@ def database_stats():
         return jsonify(stats)
     except Exception as e:
         logger.error(f"Database stats error: {e}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/enhanced-search', methods=['POST'])
+def enhanced_search():
+    """Enhanced search using Puppeteer-based web scraping"""
+    try:
+        data = request.get_json()
+        query = data.get('query', '').strip()
+        max_results = min(data.get('max_results', 20), 50)
+        
+        if not query:
+            return jsonify({
+                "error": "Query is required",
+                "cards": [],
+                "stats": {},
+                "warnings": ["Query parameter is required"]
+            }), 400
+        
+        logger.info(f"Enhanced search request: {query}")
+        
+        # Initialize enhanced scraper
+        enhanced_scraper = EnhancedScrapingBridge()
+        processor = LocalDataProcessor()
+        
+        # Perform enhanced scraping
+        start_time = datetime.now()
+        raw_results = enhanced_scraper.scrape_practices_enhanced(query, max_results)
+        
+        if not raw_results:
+            return jsonify({
+                "cards": [],
+                "stats": {"total_found": 0, "processing_time_seconds": 0},
+                "warnings": ["No results found with enhanced scraping"],
+                "scraping_info": enhanced_scraper.get_scraping_capabilities()
+            })
+        
+        # Process results into practice cards
+        processed_cards = []
+        warnings = []
+        
+        for raw_result in raw_results:
+            try:
+                card = processor.create_practice_card(raw_result)
+                
+                # Validate card
+                validation_result = validate_practice_card(card)
+                if validation_result['valid']:
+                    processed_cards.append(card)
+                else:
+                    warnings.append(f"Invalid card for: {raw_result.get('title', 'Unknown')}")
+                    
+            except Exception as e:
+                logger.warning(f"Error processing card: {e}")
+                warnings.append(f"Processing error: {str(e)}")
+        
+        # Deduplicate
+        deduplicated_cards = processor.deduplicate_cards(processed_cards)
+        
+        # Sort by relevance score
+        sorted_cards = sorted(deduplicated_cards, 
+                            key=lambda x: x.get('score', {}).get('overall', 0), 
+                            reverse=True)
+        
+        # Limit results
+        final_cards = sorted_cards[:max_results]
+        
+        # Calculate statistics
+        end_time = datetime.now()
+        stats = {
+            "total_found": len(raw_results),
+            "after_processing": len(processed_cards),
+            "after_deduplication": len(deduplicated_cards),
+            "final_count": len(final_cards),
+            "processing_time_seconds": (end_time - start_time).total_seconds(),
+            "enhanced_scraping": True,
+            "errors_encountered": len(warnings)
+        }
+        
+        logger.info(f"Enhanced search completed: {len(final_cards)} cards returned")
+        
+        return jsonify({
+            "cards": final_cards,
+            "stats": stats,
+            "warnings": warnings,
+            "scraping_info": enhanced_scraper.get_scraping_capabilities()
+        })
+        
+    except Exception as e:
+        logger.error(f"Enhanced search error: {e}")
+        return jsonify({
+            "error": str(e),
+            "cards": [],
+            "stats": {},
+            "warnings": [f"Enhanced search error: {str(e)}"]
+        }), 500
+
+@app.route('/api/scraping-capabilities', methods=['GET'])
+def scraping_capabilities():
+    """Get information about available scraping capabilities"""
+    try:
+        enhanced_scraper = EnhancedScrapingBridge()
+        capabilities = enhanced_scraper.get_scraping_capabilities()
+        return jsonify(capabilities)
+    except Exception as e:
+        logger.error(f"Capabilities check error: {e}")
         return jsonify({"error": str(e)}), 500
 
 if __name__ == '__main__':

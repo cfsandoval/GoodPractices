@@ -13,17 +13,19 @@ Preferred communication style: Simple, everyday language.
 ### Frontend Architecture
 - **Technology Stack**: Vanilla JavaScript with Bootstrap 5 for UI components and Font Awesome for icons
 - **Communication Pattern**: Single-page application that communicates with the backend via REST API calls
-- **User Interface**: Form-based search interface with advanced filtering options and results display
+- **User Interface**: Form-based search interface with dual search modes (local database vs enhanced web scraping) and terminal-style command display
 - **Styling**: Custom CSS with CSS variables for theming, responsive design with Bootstrap grid system
 
 ### Backend Architecture
 - **Framework**: Flask web framework with Python
-- **Application Structure**: Modular design with separate components for scraping, data processing, and validation
+- **Application Structure**: Hybrid system with both local database search and enhanced web scraping capabilities
 - **Core Components**:
-  - `PracticeScraper`: Handles web scraping from institutional sources with rate limiting and robots.txt compliance
-  - `DataProcessor`: Processes and enriches scraped content with topic classification, SDG tagging, and geographic identification
+  - `LocalSearchService`: Fast search through curated database of 19 Latin American best practices with accent-insensitive matching
+  - `EnhancedScrapingBridge`: Python interface to JavaScript-based Puppeteer scraper for real-time web scraping
+  - `EnhancedScraper` (JavaScript): Puppeteer-based scraper with stealth capabilities targeting CEPAL, BID, CAF, and OECD
+  - `LocalDataProcessor`: Enhanced data processing for structured practice cards with improved topic classification and SDG mapping
   - `schema_validator`: Ensures data consistency using JSON Schema validation
-- **API Design**: RESTful endpoint (`/api/search`) that accepts JSON requests and returns structured practice cards
+- **API Design**: Dual API endpoints (`/api/search` for local, `/api/enhanced-search` for web scraping) with structured practice card responses
 
 ### Data Processing Pipeline
 - **Content Extraction**: Uses trafilatura and BeautifulSoup for clean text extraction from web sources
